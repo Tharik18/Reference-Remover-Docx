@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cit And Ref</title>
+    <link rel="shortcut png" type="image/png" href="/image/icons8-done-32.png">
+
+    <link rel="stylesheet" type="text/css" href="css/cit.css">
+</head>
+<body>
+  <!--   <a target="_blank" href="https://icons8.com/icon/67343/done">Done</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a> -->
+ <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Processing... Please wait.</p>
+    </div>
+    
+    <div class="options">
+        <!-- Buttons to toggle between forms -->
+        <button id="unlinkButton">Unlink Cit And Ref</button>
+        <button id="linkButton">Link Cit And Ref</button>
+    </div>
+
+    <!-- First container for "Unlink Cit And Ref" functionality -->
+    <div id="container1" class="container">
+        <h2>Unlink Cit And Ref</h2>
+        <form action="uploadServlet" method="post" enctype="multipart/form-data">
+            <label for="file">Select DOCX File:</label>
+            <input type="file" name="file" accept=".docx" required>
+            <br><br>
+            <button type="submit">Unlink File</button>
+        </form>
+    </div>
+
+    <!-- Second container for "Link Cit And Ref" functionality -->
+    <div id="container2" class="container" style="display: none;">
+        <h2>Upload Modified DOCX Files</h2>
+        <form action="PasteFilesServlet" method="post" enctype="multipart/form-data">
+         <!--    <label for="originalFile">Select Original DOCX File:</label>
+            <input type="file" name="originalFile" accept=".docx" required> -->
+            <br><br>
+            <label for="modifiedFile">Select Modified DOCX File:</label>
+            <input type="file" name="modifiedFile" accept=".docx" required>
+            <br><br>
+            <button type="submit">Link Files</button>
+        </form>
+    </div>
+    <div>
+<form action="uploadFile" method="post" enctype="multipart/form-data">
+    <label for="file">Upload DOCX file:</label>
+    <input type="file" name="file" accept=".docx" required>
+    <button type="submit">Upload and Spell Check</button>
+</form>
+    </div>
+
+    <!-- JavaScript to toggle between the forms -->
+    <script>
+        // Show the "Unlink Cit And Ref" form and hide the "Link Cit And Ref" form
+        document.getElementById('unlinkButton').addEventListener('click', function() {
+            document.getElementById('container1').style.display = 'block';
+            document.getElementById('container2').style.display = 'none';
+        });
+
+        // Show the "Link Cit And Ref" form and hide the "Unlink Cit And Ref" form
+        document.getElementById('linkButton').addEventListener('click', function() {
+            document.getElementById('container1').style.display = 'none';
+            document.getElementById('container2').style.display = 'block';
+        });
+        
+        // Show loading screen when form is submitted
+        function showLoadingScreen() {
+            // Show the loading screen immediately
+            document.getElementById('loadingScreen').style.display = 'flex';
+        }
+
+        // Event listeners for form submission
+        document.getElementById('unlinkForm').addEventListener('submit', function() {
+            showLoadingScreen(); // Show the loading screen right away
+        });
+
+        document.getElementById('linkForm').addEventListener('submit', function() {
+            showLoadingScreen(); // Show the loading screen right away
+        });
+    </script>
+</body>
+</html>
